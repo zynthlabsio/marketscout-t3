@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MarketScout-T3 — private watchlist briefs on Terminal 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:46rem;padding:0 1rem;color:#111;line-height:1.55}
+code,pre{background:#f2f2f2;border-radius:.3rem}pre{padding:1rem;overflow-x:auto}
+code{padding:.1rem .3rem}pre code{padding:0}
+</style></head><body>
+<h1>MarketScout-T3</h1>
+<p><strong>A market brief for your own watchlist — where the watchlist never leaves your control.</strong></p>
+<p>MarketScout computes deterministic signals over live CoinMarketCap data
+(liquidity-floored movers, volume surges cross-checked against price, a market
+regime call, per-asset risk flags) and writes a brief for the assets
+<em>you</em> follow. In this Terminal&nbsp;3 edition, your watchlist and
+holdings are stored in <strong>your own T3 tenant</strong>, under your own
+<code>did:t3n</code> — not on our server, not in a local file we can read.</p>
+
+<h2>Use it (free)</h2>
+<pre><code>git clone https://github.com/zynthlabsio/marketscout-agent
+cd marketscout-agent/t3   # this app
+npm install
+
+# 1. Claim your free Terminal 3 developer key (20,000 sandbox credits):
+#    https://www.terminal3.io/claim-page
+export T3N_API_KEY=&lt;your key&gt;
+
+# 2. See your T3 identity
+npm run whoami
+
+# 3. Save your private watchlist (stored in YOUR T3 tenant)
+npx tsx src/cli.ts watchlist set --symbols BTC,ETH,SOL --holdings BTC:0.5,ETH:2
+
+# 4. Get your brief
+npm run brief</code></pre>
+<p>Your key never leaves your machine. Every run consumes a few of
+<em>your</em> T3 credits under <em>your</em> DID — that's the whole point:
+real usage by real, self-sovereign users.</p>
+
+<h2>Traction</h2>
+<p>Live usage numbers (unique DIDs + T3 credits consumed):
+<a href="/dashboard">/dashboard</a> · <a href="/api/summary">/api/summary</a></p>
+
+<p><small>Built by Zynth Labs for the Terminal 3 Build+Scale Micro Grant.
+Signals are deterministic heuristics, not financial advice.</small></p>
+</body></html>
