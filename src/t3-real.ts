@@ -24,6 +24,7 @@ import {
   eth_get_address,
   metamask_sign,
   createEthAuthInput,
+  getNodeUrl,
   BASE_UNITS_PER_TOKEN,
 } from "@terminal3/t3n-sdk";
 import type { T3ConnectOptions, T3Session, T3UsageSnapshot } from "./t3.js";
@@ -124,8 +125,8 @@ export async function connectReal(opts: T3ConnectOptions): Promise<T3Session> {
 
   const tenant = new TenantClient({
     t3n: t3n as never,
+    baseUrl: getNodeUrl(), // node aktif dari setEnvironment() — wajib untuk maps/executeControl (pola spike register.ts)
     tenantDid,
-    environment,
   });
 
   return new RealT3Session(t3n, tenant, tenantDid);
